@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d19">
+  <title>NEON AUDIO — ESP Music Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#"><span class="brand-mark">N</span><span>NEON<span class="brand-light"> AUDIO</span><small>WIRELESS CONTROL SYSTEM</small></span></a>
+      <div class="cloud-pill"><i></i><span id="cloud-label">CLOUD DISCONNECTED</span></div>
+    </header>
+
+    <section id="login-view" class="panel login-panel">
+      <div class="eyebrow">SECURE ACCESS / 01</div>
+      <h1>Welcome back<span class="cyan">.</span></h1>
+      <p class="muted">Sign in to control your ESP music player from anywhere.</p>
+      <form id="login-form">
+        <label for="email">EMAIL ADDRESS</label>
+        <input id="email" type="email" autocomplete="username" placeholder="you@example.com" required>
+        <label for="password">PASSWORD</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Your Firebase password" required>
+        <button class="primary full" type="submit">CONNECT TO PLAYER <span>↗</span></button>
+      </form>
+      <p class="hint">Your login is handled by Firebase Authentication.</p>
+      <p id="login-message" class="message" role="status"></p>
+    </section>
+
+    <section id="player-view" class="panel player-panel" hidden>
+      <div class="player-head">
+        <div><div class="eyebrow">REMOTE DEVICE / 01</div><h1>ESP MUSIC PLAYER<span class="cyan">.</span></h1><p class="muted">DFPlayer Mini · ESP8266</p></div>
+        <button id="logout" class="ghost small">SIGN OUT</button>
+      </div>
+
+      <div class="device-line">
+        <span class="device-state"><i id="device-dot"></i><span id="device-label">DEVICE STATUS UNKNOWN</span></span>
+        <span class="device-id">NODEMCU / ESP8266</span>
+      </div>
+
+      <div class="disc-wrap"><div id="disc" class="disc"><div class="disc-label">N<span>°</span></div></div></div>
+      <div class="track">
+        <div class="eyebrow">NOW SELECTED</div>
+        <h2 id="song-label">TRACK —</h2>
+        <p id="playback-label" class="muted">Waiting for device status</p>
+      </div>
+
+      <div class="transport">
+        <button class="control" data-action="prev" aria-label="Previous track">|◀</button>
+        <button class="control play" data-action="play" aria-label="Play">▶</button>
+        <button class="control" data-action="pause" aria-label="Pause">Ⅱ</button>
+        <button class="control" data-action="next" aria-label="Next track">▶|</button>
+      </div>
+      <button class="stop-button" data-action="stop">■ &nbsp; STOP PLAYBACK</button>
+
+      <div class="divider"></div>
+      <div class="section-head"><span>AUDIO LEVEL</span><strong id="volume-value">20 <small>/ 30</small></strong></div>
+      <input id="volume" class="range" type="range" min="0" max="30" value="20">
+      <div class="range-labels"><span>0 · QUIET</span><span>30 · MAX</span></div>
+
+      <div class="divider"></div>
+      <div class="eyebrow">DIRECT TRACK ACCESS</div>
+      <div class="song-row">
+        <input id="song-number" type="number" min="1" max="9999" value="1" aria-label="Song number">
+        <button id="play-song" class="primary">PLAY TRACK ↗</button>
+      </div>
+      <p id="action-message" class="message" role="status">Ready. Sign in and connect your device.</p>
+      <div class="footer-note">COMMANDS ARE SENT THROUGH YOUR FIREBASE DATABASE</div>
+    </section>
+
+    <footer>ESP8266 · DFPLAYER MINI · FIREBASE REALTIME DATABASE</footer>
+  </main>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-database-compat.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
