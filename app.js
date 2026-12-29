@@ -3,11 +3,13 @@
 // Do not put passwords, service-account keys, or private tokens in this file.
 
 const firebaseConfig = {
-  apiKey: "PASTE_FIREBASE_API_KEY",
-  authDomain: "PASTE_PROJECT_ID.firebaseapp.com",
-  databaseURL: "PASTE_REALTIME_DATABASE_URL",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_FIREBASE_WEB_APP_ID"
+  apiKey: "AIzaSyA0aFuzjY587QWEsDM8vGVQFOYGkPWdr5w",
+  authDomain: "music-868a8.firebaseapp.com",
+  databaseURL: "https://music-868a8-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "music-868a8",
+  storageBucket: "music-868a8.firebasestorage.app",
+  messagingSenderId: "323286903200",
+  appId: "1:323286903200:web:36efbfb2a000c49b9e9cc5"
 };
 
 const loginView = document.getElementById("login-view");
